@@ -55,9 +55,15 @@
     var root = mountFixture('rich');
     var message = root.firstElementChild;
     var clone = message.cloneNode(true);
+    clone.querySelectorAll('pre, pre *, code').forEach(function (el) {
+      el.removeAttribute('style');
+    });
     IA2PDF.inlineStyles(message, clone);
+    var originalToken = message.querySelector('pre code span');
     var token = clone.querySelector('pre code span');
+    var expected = getComputedStyle(originalToken).color;
     Tests.assert(token && token.style.color, 'el token no tiene color inline');
+    Tests.assert(token.style.color === expected, 'color distinto al computado: ' + token.style.color + ' != ' + expected);
     root.remove();
   });
 
