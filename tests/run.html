@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>ia-to-pdf tests</title>
+    <style>
+      body { font-family: -apple-system, 'Segoe UI', sans-serif; margin: 24px; }
+      .pass { color: #1a7f37; }
+      .fail { color: #cf222e; font-weight: 600; }
+      #preview { width: 210mm; height: 80vh; border: 1px solid #ccc; }
+    </style>
+  </head>
+  <body>
+    <h1>ia-to-pdf tests</h1>
+    <div id="results"></div>
+    <h2>Preview</h2>
+    <p>
+      <button id="preview-simple">simple</button>
+      <button id="preview-rich">rich</button>
+      <button id="preview-long">long</button>
+      <button id="print-preview">Imprimir preview</button>
+    </p>
+    <iframe id="preview"></iframe>
+
+    <script src="fixtures.js"></script>
+    <script src="checks.js"></script>
+    <script>
+      (function () {
+        var lastHtml = '';
+        document.querySelectorAll('[id^="preview-"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var name = btn.id.replace('preview-', '');
+            var container = window.mountFixture(name);
+            lastHtml = '<!doctype html><html><head><meta charset="utf-8"><title>' + name + '</title></head><body>' + container.innerHTML + '</body></html>';
+            document.getElementById('preview').srcdoc = lastHtml;
+            container.remove();
+          });
+        });
+        document.getElementById('print-preview').addEventListener('click', function () {
+          if (lastHtml) window.open().document.write(lastHtml);
+        });
+      })();
+    </script>
+  </body>
+</html>
