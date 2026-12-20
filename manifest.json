@@ -7,7 +7,19 @@
   "content_scripts": [
     {
       "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
-      "js": ["src/content/content.js"],
+      "js": [
+        "src/styles/print-css.js",
+        "src/exporter/inline-styles.js",
+        "src/exporter/sanitize.js",
+        "src/exporter/build-document.js",
+        "src/exporter/export.js",
+        "src/exporter/print.js",
+        "src/content/adapters/registry.js",
+        "src/content/adapters/chatgpt.js",
+        "src/content/ui/toast.js",
+        "src/content/ui/export-button.js",
+        "src/content/content.js"
+      ],
       "css": ["src/content/content.css"],
       "run_at": "document_idle"
     }
