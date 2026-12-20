@@ -27,6 +27,7 @@
     <script src="../src/exporter/inline-styles.js"></script>
     <script src="../src/styles/print-css.js"></script>
     <script src="../src/exporter/build-document.js"></script>
+    <script src="../src/exporter/print.js"></script>
     <script src="checks.js"></script>
     <script>
       (function () {
@@ -35,13 +36,29 @@
           btn.addEventListener('click', function () {
             var name = btn.id.replace('preview-', '');
             var container = window.mountFixture(name);
-            lastHtml = '<!doctype html><html><head><meta charset="utf-8"><title>' + name + '</title></head><body>' + container.innerHTML + '</body></html>';
+            lastHtml = IA2PDF.buildDocument({
+              contentHtml: container.innerHTML,
+              meta: { siteName: 'Test', title: name },
+              includeMetadata: false,
+              css: IA2PDF.printCss,
+            });
             document.getElementById('preview').srcdoc = lastHtml;
             container.remove();
           });
         });
         document.getElementById('print-preview').addEventListener('click', function () {
-          if (lastHtml) window.open().document.write(lastHtml);
+          if (!lastHtml) return;
+          var container = document.createElement('div');
+          container.innerHTML = lastHtml;
+          var html = IA2PDF.buildDocument({
+            contentHtml: container.innerHTML,
+            meta: { siteName: 'Test', title: 'preview' },
+            includeMetadata: false,
+            css: IA2PDF.printCss,
+          });
+          IA2PDF.printDocument(html).then(function () {
+            console.log('[ia2pdf] print dialog closed');
+          });
         });
       })();
     </script>
