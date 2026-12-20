@@ -76,5 +76,34 @@
     root.remove();
   });
 
+  Tests.test('buildDocument arma documento con título y estilos', function () {
+    var html = IA2PDF.buildDocument({
+      contentHtml: '<p>hola</p>',
+      meta: { siteName: 'ChatGPT', title: 'Mi chat', model: 'gpt-5' },
+      includeMetadata: false,
+      css: 'body{color:red}',
+    });
+    Tests.assert(html.indexOf('<!doctype html>') === 0, 'sin doctype');
+    Tests.assert(html.indexOf('<title>ChatGPT - Mi chat - ') !== -1, 'título mal formado');
+    Tests.assert(html.indexOf('<style>body{color:red}</style>') !== -1, 'falta css');
+    Tests.assert(html.indexOf('class="meta"') === -1, 'metadatos incluidos con includeMetadata=false');
+  });
+
+  Tests.test('buildDocument incluye metadatos si se piden', function () {
+    var html = IA2PDF.buildDocument({
+      contentHtml: '<p>hola</p>',
+      meta: { siteName: 'ChatGPT', title: 'Mi chat', model: 'gpt-5' },
+      includeMetadata: true,
+      css: '',
+    });
+    Tests.assert(html.indexOf('class="meta"') !== -1, 'faltan metadatos');
+    Tests.assert(html.indexOf('gpt-5') !== -1, 'falta modelo');
+  });
+
+  Tests.test('printCss define A4 y reglas de paginación', function () {
+    Tests.assert(IA2PDF.printCss.indexOf('@page') !== -1, 'sin @page');
+    Tests.assert(IA2PDF.printCss.indexOf('break-inside') !== -1, 'sin break-inside');
+  });
+
   Tests.render();
 })();
