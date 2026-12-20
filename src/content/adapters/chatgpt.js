@@ -1,4 +1,11 @@
 (function () {
+  function contentRoot(messageEl) {
+    if (messageEl.hasAttribute('data-message-role')) {
+      return messageEl.querySelector('[data-assistant-markdown-root]') || messageEl;
+    }
+    return messageEl.querySelector('.markdown') || messageEl;
+  }
+
   var chatgptAdapter = {
     matches: function (url) {
       return /^https:\/\/(chatgpt\.com|chat\.openai\.com)\//.test(url);
@@ -18,11 +25,9 @@
       if (!turn) return null;
       return turn.querySelector('[data-markdown-copy="exclude"]:has(button[aria-haspopup="menu"])');
     },
+    contentRoot: contentRoot,
     extractContent: function (messageEl) {
-      if (messageEl.hasAttribute('data-message-role')) {
-        return (messageEl.querySelector('[data-assistant-markdown-root]') || messageEl).cloneNode(true);
-      }
-      return messageEl.cloneNode(true);
+      return contentRoot(messageEl).cloneNode(true);
     },
     extractMeta: function (messageEl) {
       return {

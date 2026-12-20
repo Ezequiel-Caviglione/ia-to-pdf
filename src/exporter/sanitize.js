@@ -1,5 +1,5 @@
 (function () {
-  var REMOVE = 'script, style, noscript, link, meta, iframe, button, input, textarea, select, svg, object, embed, base, form, video, audio, source';
+  var REMOVE = 'script, style, noscript, link, meta, iframe, button, input, textarea, select, object, embed, base, form, video, audio, source';
   var DROP_ATTRS = ['contenteditable', 'tabindex', 'role', 'aria-label', 'aria-hidden', 'data-testid'];
   var HREF_ALLOWED = /^(https?:|mailto:|#)/i;
   var SRC_ALLOWED = /^(https?:|data:image\/)/i;
@@ -9,7 +9,7 @@
       el.remove();
     });
     node.querySelectorAll('[aria-hidden="true"]').forEach(function (el) {
-      if (!el.closest('.katex')) el.remove();
+      if (!el.closest('.katex') && !el.closest('[data-ia2pdf-visual]')) el.remove();
     });
     node.querySelectorAll('[hidden]').forEach(function (el) {
       el.remove();
@@ -34,6 +34,12 @@
       if (src !== null && !SRC_ALLOWED.test(src.trim())) el.removeAttribute('src');
       var style = el.getAttribute('style');
       if (style && /display:\s*none/i.test(style)) el.remove();
+    });
+    node.querySelectorAll('svg').forEach(function (el) {
+      if (!el.closest('[data-ia2pdf-visual]')) el.remove();
+    });
+    [node].concat(Array.from(node.querySelectorAll('[data-ia2pdf-visual]'))).forEach(function (el) {
+      el.removeAttribute('data-ia2pdf-visual');
     });
     return node;
   }

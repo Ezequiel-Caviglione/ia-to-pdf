@@ -209,5 +209,46 @@
     root.remove();
   });
 
+  Tests.test('prepareMedia conserva svg de contenido y descarta íconos', function () {
+    var root = mountFixture('media');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.prepareMedia(message, clone);
+    IA2PDF.sanitize(clone);
+    var svgs = clone.querySelectorAll('svg');
+    Tests.assert(svgs.length === 1, 'esperaba 1 svg de contenido, hay ' + svgs.length);
+    Tests.assert(svgs[0].getAttribute('width') !== null, 'el svg de contenido perdió tamaño');
+    Tests.assert(clone.querySelector('button') === null, 'quedó el botón');
+    root.remove();
+  });
+
+  Tests.test('prepareMedia copia tamaño de imágenes y layout de grilla', function () {
+    var root = mountFixture('media');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.prepareMedia(message, clone);
+    var img = clone.querySelector('.img-grid img');
+    Tests.assert(img.style.width === '200px', 'no copió el ancho: ' + img.style.width);
+    var grid = clone.querySelector('.img-grid');
+    Tests.assert(grid.style.display === 'grid', 'no copió display grid');
+    Tests.assert(grid.style.gridTemplateColumns !== '', 'no copió grid-template-columns');
+    root.remove();
+  });
+
+  Tests.test('prepareMedia rasteriza canvas a imagen', function () {
+    var root = mountFixture('media');
+    var message = root.firstElementChild;
+    var canvas = message.querySelector('canvas');
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ff0000';
+    ctx.fillRect(0, 0, 120, 60);
+    var clone = message.cloneNode(true);
+    IA2PDF.prepareMedia(message, clone);
+    Tests.assert(clone.querySelector('canvas') === null, 'quedó el canvas');
+    var img = clone.querySelector('img[src^="data:image/png"]');
+    Tests.assert(img !== null, 'no rasterizó el canvas');
+    root.remove();
+  });
+
   Tests.render();
 })();

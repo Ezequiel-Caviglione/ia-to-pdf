@@ -87,6 +87,7 @@ body {
   margin: 0.8em auto;
   break-inside: avoid;
 }
+.answer svg { max-width: 100%; height: auto; display: block; margin: 0.8em auto; }
 .answer figure { break-inside: avoid; }
 .answer math { font-size: 1.05em; }
 .answer .meta {

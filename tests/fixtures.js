@@ -71,6 +71,18 @@ window.FIXTURES = {
       </div>
     </main>
   `,
+  media: `
+    <div class="markdown">
+      <div class="img-grid" style="display:grid;grid-template-columns:200px 200px;gap:8px">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" style="width:200px" alt="a">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" style="width:200px" alt="b">
+      </div>
+      <svg aria-hidden="true" width="200" height="100"><rect width="200" height="100" fill="red"></rect></svg>
+      <svg aria-hidden="true" width="16" height="16"><path d="M0 0h16v16H0z"></path></svg>
+      <button><svg width="24" height="24"><path d="M0 0h24v24H0z"></path></svg>Copiar</button>
+      <canvas width="120" height="60"></canvas>
+    </div>
+  `,
   guestChatgptPage: `
     <div data-web-mobile-conversation>
       <section aria-label="DIL content">
