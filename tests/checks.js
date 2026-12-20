@@ -105,5 +105,31 @@
     Tests.assert(IA2PDF.printCss.indexOf('break-inside') !== -1, 'sin break-inside');
   });
 
+  Tests.test('chatgpt adapter encuentra respuestas y barra de acciones', function () {
+    var root = mountFixture('chatgptPage');
+    var adapter = IA2PDF.adapters.getAdapter('https://chatgpt.com/c/123');
+    Tests.assert(adapter !== null, 'sin adaptador para chatgpt.com');
+    var messages = adapter.findAssistantMessages();
+    Tests.assert(messages.length === 1, 'esperaba 1 respuesta de IA, hay ' + messages.length);
+    var bar = adapter.getActionBar(messages[0]);
+    Tests.assert(bar && bar.querySelector('[data-testid="copy-turn-action-button"]'), 'no encontró la barra');
+    root.remove();
+  });
+
+  Tests.test('chatgpt adapter detecta streaming', function () {
+    var root = mountFixture('chatgptPage');
+    document.body.insertAdjacentHTML('beforeend', '<button data-testid="stop-button"></button>');
+    var stop = document.querySelector('button[data-testid="stop-button"]');
+    var adapter = IA2PDF.adapters.getAdapter('https://chatgpt.com/c/123');
+    var message = adapter.findAssistantMessages()[0];
+    Tests.assert(adapter.isStreaming(message) === true, 'no detectó streaming');
+    stop.remove();
+    root.remove();
+  });
+
+  Tests.test('registry no aplica a otros sitios', function () {
+    Tests.assert(IA2PDF.adapters.getAdapter('https://gemini.google.com/app') === null, 'adaptador incorrecto');
+  });
+
   Tests.render();
 })();
