@@ -51,6 +51,18 @@
     root.remove();
   });
 
+  Tests.test('sanitize neutraliza handlers y urls peligrosas', function () {
+    var host = document.createElement('div');
+    host.innerHTML = '<div class="markdown"><img src="x" onerror="window.__x=1"><a href="javascript:alert(1)">bad</a><a href="https://ok.example">ok</a><object data="x"></object></div>';
+    document.body.appendChild(host);
+    var clone = IA2PDF.sanitize(host.firstElementChild.cloneNode(true));
+    Tests.assert(clone.querySelector('[onerror]') === null, 'quedó onerror');
+    Tests.assert(clone.querySelector('a[href^="javascript"]') === null, 'quedó javascript:');
+    Tests.assert(clone.querySelector('a[href="https://ok.example"]') !== null, 'perdió link válido');
+    Tests.assert(clone.querySelector('object') === null, 'quedó object');
+    host.remove();
+  });
+
   Tests.test('inlineStyles copia el color de los tokens de código', function () {
     var root = mountFixture('rich');
     var message = root.firstElementChild;
@@ -65,6 +77,19 @@
     Tests.assert(token && token.style.color, 'el token no tiene color inline');
     Tests.assert(token.style.color === expected, 'color distinto al computado: ' + token.style.color + ' != ' + expected);
     root.remove();
+  });
+
+  Tests.test('inlineStyles no copia colores cuando el bloque es oscuro', function () {
+    var host = document.createElement('div');
+    host.innerHTML = '<div class="markdown"><pre style="background-color:#111"><code><span style="color:#fff">x</span></code></pre></div>';
+    document.body.appendChild(host);
+    var message = host.firstElementChild;
+    var clone = message.cloneNode(true);
+    clone.querySelectorAll('pre, pre *, code').forEach(function (el) { el.removeAttribute('style'); });
+    IA2PDF.inlineStyles(message, clone);
+    var token = clone.querySelector('pre code span');
+    Tests.assert(!token.style.color, 'copió color de bloque oscuro');
+    host.remove();
   });
 
   Tests.test('normalizeMath conserva MathML y descarta katex-html', function () {
@@ -124,6 +149,7 @@
     var message = adapter.findAssistantMessages()[0];
     Tests.assert(adapter.isStreaming(message) === true, 'no detectó streaming');
     stop.remove();
+    Tests.assert(adapter.isStreaming(message) === false, 'sigue en streaming sin stop-button');
     root.remove();
   });
 
@@ -140,6 +166,19 @@
     Tests.assert(html.indexOf('<article class="answer">') !== -1, 'falta article');
     Tests.assert(html.indexOf('<strong>mundo</strong>') !== -1, 'falta contenido');
     Tests.assert(html.indexOf('<button') === -1, 'quedaron botones');
+    root.remove();
+  });
+
+  Tests.test('buildPdfDocument sobre rich conserva matemáticas y tokens', function () {
+    var root = mountFixture('rich');
+    var adapter = {
+      extractContent: function (el) { return el.querySelector('.markdown').cloneNode(true); },
+      extractMeta: function () { return { siteName: 'Test', title: 'rich' }; },
+    };
+    var html = IA2PDF.buildPdfDocument(root.firstElementChild, adapter, { includeMetadata: false });
+    Tests.assert(html.indexOf('<math') !== -1, 'no sobrevivió MathML');
+    Tests.assert(html.indexOf('katex-html') === -1, 'quedó katex-html');
+    Tests.assert(html.indexOf('color:') !== -1, 'no se copiaron colores de tokens');
     root.remove();
   });
 
