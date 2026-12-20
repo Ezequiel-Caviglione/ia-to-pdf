@@ -39,5 +39,17 @@
     Tests.assert(true, 'ok');
   });
 
+  Tests.test('sanitize elimina botones, scripts y elementos ocultos', function () {
+    var root = mountFixture('simple');
+    var clone = IA2PDF.sanitize(root.firstElementChild.cloneNode(true));
+    Tests.assert(clone.querySelector('button') === null, 'quedaron botones');
+    Tests.assert(clone.querySelector('script') === null, 'quedó script');
+    Tests.assert(clone.querySelector('.hidden-junk') === null, 'quedó elemento oculto');
+    Tests.assert(clone.querySelector('.sr-only') === null, 'quedó .sr-only');
+    Tests.assert(clone.querySelector('pre code') !== null, 'se perdió el código');
+    Tests.assert(clone.querySelector('img') !== null, 'se perdió la imagen');
+    root.remove();
+  });
+
   Tests.render();
 })();
