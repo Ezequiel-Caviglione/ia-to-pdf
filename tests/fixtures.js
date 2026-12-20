@@ -71,4 +71,26 @@ window.FIXTURES = {
       </div>
     </main>
   `,
+  guestChatgptPage: `
+    <div data-web-mobile-conversation>
+      <section aria-label="DIL content">
+        <div data-mobile-thread-content>
+          <ol>
+            <li data-message-role="user" data-message-complete>
+              <div data-user-message-bubble="true"><p>pregunta</p></div>
+              <div data-user-message-actions><button>Copiar</button></div>
+            </li>
+            <li data-message-role="assistant" data-message-complete data-assistant-content-started>
+              <div aria-busy="false">
+                <div data-assistant-markdown data-assistant-markdown-root>
+                  <p data-d-component="text">Hola <strong>mundo</strong></p>
+                </div>
+              </div>
+              <div data-assistant-message-actions><button data-copy-message>Copiar</button></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  `,
 };
