@@ -51,5 +51,24 @@
     root.remove();
   });
 
+  Tests.test('inlineStyles copia el color de los tokens de código', function () {
+    var root = mountFixture('rich');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.inlineStyles(message, clone);
+    var token = clone.querySelector('pre code span');
+    Tests.assert(token && token.style.color, 'el token no tiene color inline');
+    root.remove();
+  });
+
+  Tests.test('normalizeMath conserva MathML y descarta katex-html', function () {
+    var root = mountFixture('rich');
+    var clone = root.firstElementChild.cloneNode(true);
+    IA2PDF.normalizeMath(clone);
+    Tests.assert(clone.querySelector('math') !== null, 'no quedó MathML');
+    Tests.assert(clone.querySelector('.katex-html') === null, 'quedó katex-html');
+    root.remove();
+  });
+
   Tests.render();
 })();
