@@ -4,6 +4,10 @@
   "version": "0.1.0",
   "description": "Export AI chat responses to PDF preserving their formatting.",
   "permissions": ["storage"],
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": false
+  },
   "content_scripts": [
     {
       "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
