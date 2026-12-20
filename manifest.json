@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "ia-to-pdf",
+  "version": "0.1.0",
+  "description": "Export AI chat responses to PDF preserving their formatting.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["src/content/content.js"],
+      "css": ["src/content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
