@@ -172,13 +172,16 @@
   Tests.test('buildPdfDocument sobre rich conserva matemáticas y tokens', function () {
     var root = mountFixture('rich');
     var adapter = {
-      extractContent: function (el) { return el.querySelector('.markdown').cloneNode(true); },
+      extractContent: function (el) {
+        var content = el.classList.contains('markdown') ? el : el.querySelector('.markdown') || el;
+        return content.cloneNode(true);
+      },
       extractMeta: function () { return { siteName: 'Test', title: 'rich' }; },
     };
     var html = IA2PDF.buildPdfDocument(root.firstElementChild, adapter, { includeMetadata: false });
     Tests.assert(html.indexOf('<math') !== -1, 'no sobrevivió MathML');
     Tests.assert(html.indexOf('katex-html') === -1, 'quedó katex-html');
-    Tests.assert(html.indexOf('color:') !== -1, 'no se copiaron colores de tokens');
+    Tests.assert(html.indexOf('style="color') !== -1, 'no se copiaron colores de tokens');
     root.remove();
   });
 
