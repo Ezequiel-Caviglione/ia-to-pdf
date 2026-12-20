@@ -194,5 +194,20 @@
     root.remove();
   });
 
+  Tests.test('chatgpt adapter soporta el modo invitado', function () {
+    var root = mountFixture('guestChatgptPage');
+    var adapter = IA2PDF.adapters.getAdapter('https://chatgpt.com/uc/123');
+    var messages = adapter.findAssistantMessages();
+    Tests.assert(messages.length === 1, 'esperaba 1 respuesta guest, hay ' + messages.length);
+    var bar = adapter.getActionBar(messages[0]);
+    Tests.assert(bar && bar.hasAttribute('data-assistant-message-actions'), 'no encontró acciones guest');
+    var content = adapter.extractContent(messages[0]);
+    Tests.assert(content.querySelector('[data-d-component="text"]') !== null, 'no extrajo markdown guest');
+    Tests.assert(adapter.isStreaming(messages[0]) === false, 'streaming falso positivo en guest');
+    messages[0].removeAttribute('data-message-complete');
+    Tests.assert(adapter.isStreaming(messages[0]) === true, 'no detectó streaming guest');
+    root.remove();
+  });
+
   Tests.render();
 })();
