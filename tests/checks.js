@@ -137,19 +137,28 @@
     var messages = adapter.findAssistantMessages();
     Tests.assert(messages.length === 1, 'esperaba 1 respuesta de IA, hay ' + messages.length);
     var bar = adapter.getActionBar(messages[0]);
-    Tests.assert(bar && bar.querySelector('[data-testid="copy-turn-action-button"]'), 'no encontró la barra');
+    Tests.assert(bar && bar.querySelector('button[aria-haspopup="menu"]'), 'no encontró la barra');
     root.remove();
   });
 
   Tests.test('chatgpt adapter detecta streaming', function () {
     var root = mountFixture('chatgptPage');
-    document.body.insertAdjacentHTML('beforeend', '<button data-testid="stop-button"></button>');
-    var stop = document.querySelector('button[data-testid="stop-button"]');
+    document.body.insertAdjacentHTML('beforeend', '<button aria-label="Detener respuesta"></button>');
+    var stop = document.querySelector('button[aria-label="Detener respuesta"]');
     var adapter = IA2PDF.adapters.getAdapter('https://chatgpt.com/c/123');
     var message = adapter.findAssistantMessages()[0];
     Tests.assert(adapter.isStreaming(message) === true, 'no detectó streaming');
     stop.remove();
     Tests.assert(adapter.isStreaming(message) === false, 'sigue en streaming sin stop-button');
+    root.remove();
+  });
+
+  Tests.test('chatgpt adapter detecta streaming por estado del turn', function () {
+    var root = mountFixture('chatgptPage');
+    var adapter = IA2PDF.adapters.getAdapter('https://chatgpt.com/c/123');
+    var message = adapter.findAssistantMessages()[0];
+    message.closest('[data-talvt-turn-state]').setAttribute('data-talvt-turn-state', 'streaming');
+    Tests.assert(adapter.isStreaming(message) === true, 'no detectó estado streaming');
     root.remove();
   });
 

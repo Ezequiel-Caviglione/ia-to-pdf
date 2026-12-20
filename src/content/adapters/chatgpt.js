@@ -4,17 +4,17 @@
       return /^https:\/\/(chatgpt\.com|chat\.openai\.com)\//.test(url);
     },
     findAssistantMessages: function () {
-      return Array.from(document.querySelectorAll('[data-message-author-role="assistant"]'));
+      return Array.from(document.querySelectorAll('[data-markdown-text-style="assistant-message"]')).filter(function (el) {
+        return !el.hasAttribute('data-markdown-text-tone');
+      });
     },
     getActionBar: function (messageEl) {
-      var copy = messageEl.querySelector('button[data-testid="copy-turn-action-button"]');
-      if (copy) return copy.parentElement;
-      var turn = messageEl.closest('article') || messageEl;
-      return turn.querySelector('.flex.items-center') || null;
+      var turn = messageEl.closest('[data-talvt-turn-state]');
+      if (!turn) return null;
+      return turn.querySelector('[data-markdown-copy="exclude"]:has(button[aria-haspopup="menu"])');
     },
     extractContent: function (messageEl) {
-      var content = messageEl.querySelector('.markdown') || messageEl;
-      return content.cloneNode(true);
+      return messageEl.cloneNode(true);
     },
     extractMeta: function (messageEl) {
       return {
@@ -25,8 +25,9 @@
       };
     },
     isStreaming: function (messageEl) {
-      return !!document.querySelector('button[data-testid="stop-button"]') ||
-        !!messageEl.querySelector('.result-streaming');
+      var turn = messageEl.closest('[data-talvt-turn-state]');
+      if (turn && turn.getAttribute('data-talvt-turn-state') !== 'complete') return true;
+      return !!document.querySelector('button[aria-label*="Detener" i], button[aria-label*="Stop" i]');
     },
   };
 

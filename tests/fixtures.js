@@ -42,18 +42,33 @@ window.FIXTURES = {
   })(),
   chatgptPage: `
     <main>
-      <article>
-        <div data-message-author-role="assistant" data-message-model-slug="gpt-5">
-          <div class="markdown prose"><p>Hola <strong>mundo</strong></p></div>
+      <div data-turn-key="t1">
+        <div data-talvt-turn-state="complete">
+          <div data-turn-response="answer">
+            <div data-chatgpt-assistant-response="true">
+              <div class="markdown-prose" data-markdown-text-style="assistant-message">
+                <p>Hola <strong>mundo</strong></p>
+              </div>
+            </div>
+          </div>
+          <div data-markdown-copy="exclude">
+            <button aria-label="Valorar respuesta" aria-haspopup="menu"></button>
+            <button aria-label="Más acciones" aria-haspopup="menu"></button>
+          </div>
         </div>
-        <div class="flex items-center">
-          <button data-testid="copy-turn-action-button"><svg></svg></button>
-          <button data-testid="good-response-turn-action-button"><svg></svg></button>
+      </div>
+      <div data-talvt-turn-state="streaming">
+        <div data-markdown-text-style="assistant-message" data-markdown-text-tone="tertiary"><p>Revisado el CV</p></div>
+      </div>
+      <div data-chatgpt-search-unit-key="u1">
+        <div data-user-message-bubble="true">
+          <div data-markdown-text-tone="user-message">pregunta</div>
         </div>
-      </article>
-      <article>
-        <div data-message-author-role="user"><div class="whitespace-pre-wrap">pregunta</div></div>
-      </article>
+        <div data-markdown-copy="exclude">
+          <button aria-label="Copiar mensaje"></button>
+          <button aria-label="Editar mensaje"></button>
+        </div>
+      </div>
     </main>
   `,
 };
