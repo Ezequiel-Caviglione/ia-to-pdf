@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>ia-to-pdf tests</title>
+    <style>
+      body { font-family: -apple-system, 'Segoe UI', sans-serif; margin: 24px; }
+      .pass { color: #1a7f37; }
+      .fail { color: #cf222e; font-weight: 600; }
+      #preview { width: 210mm; height: 80vh; border: 1px solid #ccc; }
+    </style>
+  </head>
+  <body>
+    <h1>ia-to-pdf tests</h1>
+    <div id="results"></div>
+    <h2>Preview</h2>
+    <p>
+      <button id="preview-simple">simple</button>
+      <button id="preview-rich">rich</button>
+      <button id="preview-long">long</button>
+      <button id="print-preview">Imprimir preview</button>
+    </p>
+    <iframe id="preview"></iframe>
+
+    <script src="fixtures.js"></script>
+    <script src="../src/exporter/sanitize.js"></script>
+    <script src="../src/exporter/inline-styles.js"></script>
+    <script src="../src/styles/print-css.js"></script>
+    <script src="../src/exporter/build-document.js"></script>
+    <script src="../src/exporter/print.js"></script>
+    <script src="../src/content/adapters/registry.js"></script>
+    <script src="../src/content/adapters/chatgpt.js"></script>
+    <script src="../src/exporter/export.js"></script>
+    <script src="checks.js"></script>
+    <script>
+      (function () {
+        var lastHtml = '';
+        document.querySelectorAll('[id^="preview-"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var name = btn.id.replace('preview-', '');
+            var container = window.mountFixture(name);
+            lastHtml = IA2PDF.buildDocument({
+              contentHtml: container.innerHTML,
+              meta: { siteName: 'Test', title: name },
+              includeMetadata: false,
+              css: IA2PDF.printCss,
+            });
+            document.getElementById('preview').srcdoc = lastHtml;
+            container.remove();
+          });
+        });
+        document.getElementById('print-preview').addEventListener('click', function () {
+          if (!lastHtml) return;
+          var container = document.createElement('div');
+          container.innerHTML = lastHtml;
+          var html = IA2PDF.buildDocument({
+            contentHtml: container.innerHTML,
+            meta: { siteName: 'Test', title: 'preview' },
+            includeMetadata: false,
+            css: IA2PDF.printCss,
+          });
+          IA2PDF.printDocument(html).then(function () {
+            console.log('[ia2pdf] print dialog closed');
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

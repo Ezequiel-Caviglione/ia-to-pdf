@@ -1,0 +1,59 @@
+.ia2pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin: 0 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+}
+.ia2pdf-btn:hover:not(:disabled) {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.15);
+}
+.ia2pdf-btn:disabled {
+  cursor: default;
+}
+.ia2pdf-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.ia2pdf-btn .ia2pdf-spinner {
+  display: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ia2pdf-spin 0.7s linear infinite;
+}
+.ia2pdf-btn[data-state='working'] svg {
+  display: none;
+}
+.ia2pdf-btn[data-state='working'] .ia2pdf-spinner {
+  display: inline-block;
+}
+@keyframes ia2pdf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ia2pdf-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #1f2328;
+  color: #fff;
+  font: 13px/1.4 -apple-system, 'Segoe UI', sans-serif;
+  padding: 8px 14px;
+  border-radius: 8px;
+  z-index: 2147483647;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
