@@ -1,6 +1,9 @@
 (function () {
   function waitForAssets(doc, timeoutMs) {
     Array.from(doc.images).forEach(function (img) {
+      if (img.hasAttribute('loading')) img.setAttribute('loading', 'eager');
+    });
+    Array.from(doc.images).forEach(function (img) {
       if (img.complete && !img.naturalWidth) {
         img.alt = '[imagen no disponible]';
         img.removeAttribute('src');
