@@ -131,5 +131,17 @@
     Tests.assert(IA2PDF.adapters.getAdapter('https://gemini.google.com/app') === null, 'adaptador incorrecto');
   });
 
+  Tests.test('buildPdfDocument produce un documento completo desde una respuesta', function () {
+    var root = mountFixture('chatgptPage');
+    var adapter = IA2PDF.adapters.getAdapter('https://chatgpt.com/c/123');
+    var message = adapter.findAssistantMessages()[0];
+    var html = IA2PDF.buildPdfDocument(message, adapter, { includeMetadata: false });
+    Tests.assert(html.indexOf('<!doctype html>') === 0, 'sin doctype');
+    Tests.assert(html.indexOf('<article class="answer">') !== -1, 'falta article');
+    Tests.assert(html.indexOf('<strong>mundo</strong>') !== -1, 'falta contenido');
+    Tests.assert(html.indexOf('<button') === -1, 'quedaron botones');
+    root.remove();
+  });
+
   Tests.render();
 })();
