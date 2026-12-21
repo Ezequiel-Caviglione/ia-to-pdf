@@ -250,5 +250,37 @@
     root.remove();
   });
 
+  Tests.test('inlineStyles copia colores de CodeMirror en tema claro', function () {
+    var root = mountFixture('codeBlockEditor');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.inlineStyles(message, clone);
+    var token = clone.querySelector('.cm-line span');
+    Tests.assert(token.style.color !== '', 'no copió color del token CodeMirror');
+    root.remove();
+  });
+
+  Tests.test('inlineStyles no copia colores de CodeMirror en tema oscuro', function () {
+    var root = mountFixture('codeBlockEditorDark');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.inlineStyles(message, clone);
+    var token = clone.querySelector('.cm-line span');
+    Tests.assert(!token.style.color, 'copió color en bloque CodeMirror oscuro');
+    root.remove();
+  });
+
+  Tests.test('sanitize quita contenteditable de CodeMirror', function () {
+    var root = mountFixture('codeBlockEditor');
+    var clone = IA2PDF.sanitize(root.firstElementChild.cloneNode(true));
+    Tests.assert(clone.querySelector('[contenteditable]') === null, 'quedó contenteditable');
+    Tests.assert(clone.querySelector('.cm-line') !== null, 'se perdió el código');
+    root.remove();
+  });
+
+  Tests.test('printCss estiliza bloques CodeMirror', function () {
+    Tests.assert(IA2PDF.printCss.indexOf('[data-code-block]') !== -1, 'sin reglas para CodeMirror');
+  });
+
   Tests.render();
 })();

@@ -87,6 +87,35 @@ window.FIXTURES = {
       <canvas width="120" height="60"></canvas>
     </div>
   `,
+  codeBlockEditor: `
+    <div class="markdown">
+      <style>.text-codex-syntax-variable { color: #953800; }</style>
+      <div data-code-block="true" data-language="python" data-theme="light">
+        <div class="cm-editor">
+          <div class="cm-scroller">
+            <div class="cm-content" contenteditable="true" data-language="python">
+              <div class="cm-line"><span class="text-codex-syntax-variable">print</span><span>("hola")</span></div>
+              <div class="cm-line">segunda linea</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+  codeBlockEditorDark: `
+    <div class="markdown">
+      <style>.text-codex-syntax-variable { color: #ffbd2e; }</style>
+      <div data-code-block="true" data-language="python" data-theme="dark" style="background-color:#111">
+        <div class="cm-editor">
+          <div class="cm-scroller">
+            <div class="cm-content" contenteditable="true" data-language="python">
+              <div class="cm-line"><span class="text-codex-syntax-variable">print</span><span>("hola")</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
   guestChatgptPage: `
     <div data-web-mobile-conversation>
       <section aria-label="DIL content">
