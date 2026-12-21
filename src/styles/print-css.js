@@ -87,6 +87,7 @@ body {
   margin: 0.8em auto;
   break-inside: avoid;
 }
+.answer svg { max-width: 100%; height: auto; display: block; margin: 0.8em auto; }
 .answer figure { break-inside: avoid; }
 .answer math { font-size: 1.05em; }
 .answer .meta {
@@ -96,4 +97,34 @@ body {
 }
 .answer .meta h1 { font-size: 15pt; margin: 0 0 0.2em; }
 .answer .meta p { color: #666; font-size: 9pt; margin: 0; }
+.answer [data-code-block] {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 0.8em 0;
+  break-inside: avoid;
+}
+.answer [data-code-block] .cm-editor,
+.answer [data-code-block] .cm-scroller,
+.answer [data-code-block] .cm-content {
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 9pt;
+  line-height: 1.45;
+  color: #1f2328;
+  background: transparent;
+  height: auto !important;
+  overflow: visible !important;
+}
+.answer [data-code-block] .cm-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  padding: 0;
+}
+.answer [data-code-block] .cm-cursor,
+.answer [data-code-block] .cm-selectionLayer,
+.answer [data-code-block] .cm-layer {
+  display: none !important;
+}
 `;

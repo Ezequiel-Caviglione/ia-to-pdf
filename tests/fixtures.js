@@ -71,6 +71,51 @@ window.FIXTURES = {
       </div>
     </main>
   `,
+  media: `
+    <div class="markdown">
+      <style>
+        .img-grid { display: grid; grid-template-columns: 200px 200px; gap: 8px; }
+        .img-grid img { width: 200px; }
+      </style>
+      <div class="img-grid">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="a">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="b">
+      </div>
+      <svg aria-hidden="true" width="200" height="100"><rect width="200" height="100" fill="red"></rect></svg>
+      <svg aria-hidden="true" width="16" height="16"><path d="M0 0h16v16H0z"></path></svg>
+      <button><svg width="24" height="24"><path d="M0 0h24v24H0z"></path></svg>Copiar</button>
+      <canvas width="120" height="60"></canvas>
+    </div>
+  `,
+  codeBlockEditor: `
+    <div class="markdown">
+      <style>.text-codex-syntax-variable { color: #953800; }</style>
+      <div data-code-block="true" data-language="python" data-theme="light">
+        <div class="cm-editor">
+          <div class="cm-scroller">
+            <div class="cm-content" contenteditable="true" data-language="python">
+              <div class="cm-line"><span class="text-codex-syntax-variable">print</span><span>("hola")</span></div>
+              <div class="cm-line">segunda linea</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+  codeBlockEditorDark: `
+    <div class="markdown">
+      <style>.text-codex-syntax-variable { color: #ffbd2e; }</style>
+      <div data-code-block="true" data-language="python" data-theme="dark" style="background-color:#111">
+        <div class="cm-editor">
+          <div class="cm-scroller">
+            <div class="cm-content" contenteditable="true" data-language="python">
+              <div class="cm-line"><span class="text-codex-syntax-variable">print</span><span>("hola")</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
   guestChatgptPage: `
     <div data-web-mobile-conversation>
       <section aria-label="DIL content">

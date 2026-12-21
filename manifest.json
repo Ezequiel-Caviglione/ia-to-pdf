@@ -14,6 +14,7 @@
       "js": [
         "src/styles/print-css.js",
         "src/exporter/inline-styles.js",
+        "src/exporter/media.js",
         "src/exporter/sanitize.js",
         "src/exporter/build-document.js",
         "src/exporter/export.js",

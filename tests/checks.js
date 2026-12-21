@@ -209,5 +209,78 @@
     root.remove();
   });
 
+  Tests.test('prepareMedia conserva svg de contenido y descarta íconos', function () {
+    var root = mountFixture('media');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.prepareMedia(message, clone);
+    IA2PDF.sanitize(clone);
+    var svgs = clone.querySelectorAll('svg');
+    Tests.assert(svgs.length === 1, 'esperaba 1 svg de contenido, hay ' + svgs.length);
+    Tests.assert(svgs[0].style.width !== '', 'el svg de contenido no tiene ancho inline');
+    Tests.assert(clone.querySelector('button') === null, 'quedó el botón');
+    root.remove();
+  });
+
+  Tests.test('prepareMedia copia tamaño de imágenes y layout de grilla', function () {
+    var root = mountFixture('media');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.prepareMedia(message, clone);
+    var img = clone.querySelector('.img-grid img');
+    Tests.assert(img.style.width === '200px', 'no copió el ancho: ' + img.style.width);
+    var grid = clone.querySelector('.img-grid');
+    Tests.assert(grid.style.display === 'grid', 'no copió display grid');
+    Tests.assert(grid.style.gridTemplateColumns !== '', 'no copió grid-template-columns');
+    root.remove();
+  });
+
+  Tests.test('prepareMedia rasteriza canvas a imagen', function () {
+    var root = mountFixture('media');
+    var message = root.firstElementChild;
+    var canvas = message.querySelector('canvas');
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ff0000';
+    ctx.fillRect(0, 0, 120, 60);
+    var clone = message.cloneNode(true);
+    IA2PDF.prepareMedia(message, clone);
+    Tests.assert(clone.querySelector('canvas') === null, 'quedó el canvas');
+    var img = clone.querySelector('img[src^="data:image/png"]');
+    Tests.assert(img !== null, 'no rasterizó el canvas');
+    root.remove();
+  });
+
+  Tests.test('inlineStyles copia colores de CodeMirror en tema claro', function () {
+    var root = mountFixture('codeBlockEditor');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.inlineStyles(message, clone);
+    var token = clone.querySelector('.cm-line span');
+    Tests.assert(token.style.color !== '', 'no copió color del token CodeMirror');
+    root.remove();
+  });
+
+  Tests.test('inlineStyles no copia colores de CodeMirror en tema oscuro', function () {
+    var root = mountFixture('codeBlockEditorDark');
+    var message = root.firstElementChild;
+    var clone = message.cloneNode(true);
+    IA2PDF.inlineStyles(message, clone);
+    var token = clone.querySelector('.cm-line span');
+    Tests.assert(!token.style.color, 'copió color en bloque CodeMirror oscuro');
+    root.remove();
+  });
+
+  Tests.test('sanitize quita contenteditable de CodeMirror', function () {
+    var root = mountFixture('codeBlockEditor');
+    var clone = IA2PDF.sanitize(root.firstElementChild.cloneNode(true));
+    Tests.assert(clone.querySelector('[contenteditable]') === null, 'quedó contenteditable');
+    Tests.assert(clone.querySelector('.cm-line') !== null, 'se perdió el código');
+    root.remove();
+  });
+
+  Tests.test('printCss estiliza bloques CodeMirror', function () {
+    Tests.assert(IA2PDF.printCss.indexOf('[data-code-block]') !== -1, 'sin reglas para CodeMirror');
+  });
+
   Tests.render();
 })();
