@@ -3,8 +3,8 @@
     var originalRoot = adapter.contentRoot ? adapter.contentRoot(messageEl) : (messageEl.querySelector('.markdown') || messageEl);
     var clone = adapter.extractContent(messageEl);
 
-    IA2PDF.prepareMedia(originalRoot, clone);
     IA2PDF.inlineStyles(originalRoot, clone);
+    IA2PDF.prepareMedia(originalRoot, clone);
     IA2PDF.normalizeMath(clone);
     IA2PDF.sanitize(clone);
 

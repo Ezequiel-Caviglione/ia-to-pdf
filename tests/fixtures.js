@@ -73,9 +73,13 @@ window.FIXTURES = {
   `,
   media: `
     <div class="markdown">
-      <div class="img-grid" style="display:grid;grid-template-columns:200px 200px;gap:8px">
-        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" style="width:200px" alt="a">
-        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" style="width:200px" alt="b">
+      <style>
+        .img-grid { display: grid; grid-template-columns: 200px 200px; gap: 8px; }
+        .img-grid img { width: 200px; }
+      </style>
+      <div class="img-grid">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="a">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="b">
       </div>
       <svg aria-hidden="true" width="200" height="100"><rect width="200" height="100" fill="red"></rect></svg>
       <svg aria-hidden="true" width="16" height="16"><path d="M0 0h16v16H0z"></path></svg>

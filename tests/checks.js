@@ -217,7 +217,7 @@
     IA2PDF.sanitize(clone);
     var svgs = clone.querySelectorAll('svg');
     Tests.assert(svgs.length === 1, 'esperaba 1 svg de contenido, hay ' + svgs.length);
-    Tests.assert(svgs[0].getAttribute('width') !== null, 'el svg de contenido perdió tamaño');
+    Tests.assert(svgs[0].style.width !== '', 'el svg de contenido no tiene ancho inline');
     Tests.assert(clone.querySelector('button') === null, 'quedó el botón');
     root.remove();
   });
